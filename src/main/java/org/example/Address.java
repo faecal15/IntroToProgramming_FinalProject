@@ -20,8 +20,25 @@ public class Address {
         ON, QC, NS, NB, MB, BC, PE, SK, NL
     }
 
-    public static boolean isPostalCodeValid(String postalCode) {
-        return postalCode.length() == 6;
+    public Address(int streetNo, String street, String city, Province province, String postalCode) {
+        if (isPostalCodeValid(postalCode)) {
+            this.streetNo = streetNo;
+            this.street = street;
+            this.city = city;
+            this.province = province;
+            this.postalCode = postalCode;
+        } else {}
     }
 
+    public static boolean isPostalCodeValid(String postalCode) {
+        boolean isLen = postalCode.length() == 6;
+        boolean format = true;
+        return isLen && format;
+    }
+
+    public void setPostalCode(String postalCode) {
+        if (isPostalCodeValid(postalCode)) {
+            this.postalCode = postalCode;
+        }
+    }
 }

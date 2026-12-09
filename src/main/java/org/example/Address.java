@@ -31,9 +31,24 @@ public class Address {
     }
 
     public static boolean isPostalCodeValid(String postalCode) {
-        boolean isLen = postalCode.length() == 6;
-        boolean format = true;
-        return isLen && format;
+        if (postalCode.length() != 6){
+							return false;
+					}
+					
+					for (int i = 0; i < 6; i++) {
+							char c = postalCode.charAt(i);
+							if (i % 2 == 0) {
+									if (Character.isDigit(c)) {
+											return false;
+									}
+							} else {
+									if (Character.isLetter(c)) {
+											return false;
+									}
+							}
+        }
+
+					return true;
     }
 
     public void setPostalCode(String postalCode) {

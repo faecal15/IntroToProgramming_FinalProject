@@ -8,16 +8,15 @@ import lombok.ToString;
 @ToString
 @EqualsAndHashCode
 @Getter
-@Setter
 public class Address {
-    private  int streetNo;
-    private  String street;
-    private  String city;
-    private  Province province;
+    @Setter private  int streetNo;
+    @Setter private  String street;
+    @Setter private  String city;
+    @Setter private  Province province;
     private  String postalCode;
 
     public enum Province {
-        ON, QC, NS, NB, MB, BC, PE, SK, NL
+        ON, QC, NS, NB, MB, AB, BC, PE, SK, NL, NW, NU, YK
     }
 
     public Address(int streetNo, String street, String city, Province province, String postalCode) {
@@ -27,28 +26,28 @@ public class Address {
             this.city = city;
             this.province = province;
             this.postalCode = postalCode;
-        } else {}
+        }
     }
 
     public static boolean isPostalCodeValid(String postalCode) {
         if (postalCode.length() != 6){
-							return false;
-					}
+            return false;
+        }
 					
-					for (int i = 0; i < 6; i++) {
-							char c = postalCode.charAt(i);
-							if (i % 2 == 0) {
-									if (Character.isDigit(c)) {
-											return false;
-									}
-							} else {
-									if (Character.isLetter(c)) {
-											return false;
-									}
-							}
+        for (int i = 0; i < 6; i++) {
+            char c = postalCode.charAt(i);
+            if (i % 2 == 0) {
+                if (Character.isDigit(c)) {
+                    return false;
+                }
+            } else {
+                if (Character.isLetter(c)) {
+                    return false;
+                }
+            }
         }
 
-					return true;
+        return true;
     }
 
     public void setPostalCode(String postalCode) {

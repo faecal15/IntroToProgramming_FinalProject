@@ -9,11 +9,15 @@ import lombok.ToString;
 @EqualsAndHashCode
 @Getter
 public class Address {
-    @Setter private  int streetNo;
-    @Setter private  String street;
-    @Setter private  String city;
-    @Setter private  Province province;
-    private  String postalCode;
+    @Setter
+    private int streetNo;
+    @Setter
+    private String street;
+    @Setter
+    private String city;
+    @Setter
+    private Province province;
+    private String postalCode;
 
     public enum Province {
         ON, QC, NS, NB, MB, AB, BC, PE, SK, NL, NW, NU, YK
@@ -29,6 +33,11 @@ public class Address {
         }
     }
 
+    /**
+     * Checks if entered postal code is valid
+     * @param postalCode the postal code
+     * @return whether it is valid
+     */
     public static boolean isPostalCodeValid(String postalCode) {
         if (postalCode.length() != 6){
             return false;

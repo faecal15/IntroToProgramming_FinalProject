@@ -21,6 +21,11 @@ public class Department {
                 }
         }
 
+        /**
+         * checks if a department name is valid (a department name should only contain letters or space)
+         * @param departmentName the name of the department
+         * @return whether it is valid
+         */
         public static boolean isDepartmentNameValid(String departmentName) {
                 for (char c : departmentName.toCharArray()) {
                         if (!(Character.isLetter(c) || c == ' ')) {
